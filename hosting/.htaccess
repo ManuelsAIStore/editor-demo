@@ -1,6 +1,7 @@
-# For the German server (Apache). GitHub Pages ignores this file
+# For the German server (Apache). GitHub Pages ignores this file.
+# __BASE__ becomes the folder of the site in the workflow, / or for example /editor-demo/
 DirectoryIndex index.html
-ErrorDocument 404 /404.html
+ErrorDocument 404 __BASE__404.html
 Options -Indexes
 
 <IfModule mod_rewrite.c>
@@ -21,6 +22,6 @@ Header set X-Content-Type-Options "nosniff"
 # Pages are asked for again every time, so a save shows at once
 Header set Cache-Control "no-cache"
 # Files with a hash in their name never change
-SetEnvIf Request_URI "^/(_astro|p)/" hashed
+SetEnvIf Request_URI "^__BASE__(_astro|p)/" hashed
 Header set Cache-Control "public, max-age=31536000, immutable" env=hashed
 </IfModule>

@@ -7,8 +7,8 @@ backend:
   repo: ManuelsAIStore/editor-demo
   branch: main
   auth_type: additions
-  # The sign-in Worker of the earlier sveltia-demo, in Manuel's own Cloudflare account
-  base_url: https://SIGN-IN-WORKER.example.com
+  # The demo has a site of its own on this sign-in Worker: own users, own admin, own GitHub App
+  base_url: https://sveltia-cms-additions.manuellunz.workers.dev/t/editor-demo
   commit_messages:
     create: 'Editor: {{collection}} "{{slug}}" angelegt ({{author-name}})'
     update: 'Editor: {{collection}} "{{slug}}" geändert ({{author-name}})'

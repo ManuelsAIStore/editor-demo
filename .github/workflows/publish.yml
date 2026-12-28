@@ -83,7 +83,9 @@ jobs:
         env:
           SITE_URL: ${{ vars.HOSTING_URL }}
       - run: npm test
-      - run: cp hosting/.htaccess dist/
+      - run: sed "s#__BASE__#$(node -p 'new URL(process.env.SITE_URL).pathname')#g" hosting/.htaccess > dist/.htaccess
+        env:
+          SITE_URL: ${{ vars.HOSTING_URL }}
       - if: inputs.pruefung == 'formular'
         run: sed "s/__MAILBOX__/$TEST_MAILBOX/" hosting/kontakt-test.php > dist/kontakt-test.php
         env:

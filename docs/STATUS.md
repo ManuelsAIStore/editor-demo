@@ -61,7 +61,16 @@ All eight are CC0 1.0 (free to use, no credit needed). No people in them.
 
 The seven besides the lake are at most 1024 px wide. That is enough for their places, not for the large picture at the top.
 
+## Sign-in
+- The editor signs in through a Worker (Sveltia CMS Additions 1.5.1). The demo is a site of its own there, with the ID `editor-demo`: own admin, own users, own GitHub App that may only reach this repository.
+- The admin secret and all passwords are in a password manager, never in this repository.
+
+## Upload to a German server
+- The job `hosting` in the workflow uploads the same site by FTPS. It is off until the variable `HOSTING_URL` is set.
+- Secrets: `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`, `TEST_MAILBOX`. The FTP user should only reach the folder of the site.
+- `scripts/upload.sh` sends new pictures first, then the pages, and deletes old files last. It compares every file size and never touches a folder that holds something else.
+- `node scripts/check-hosting.mjs <address>` checks certificate, HTTP/2, compression, cache rules and the 404 page.
+
 ## Open
-- Part A (test of the German hosting) starts when the account is ready
-- Sign-in Worker: address and permission for the demo address
-- GitHub setting "Keep my email addresses private", so that no save shows a private address in this public repository
+- The test of the German hosting starts when the account is ready
+- First sign-in on the new site of the Worker

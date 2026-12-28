@@ -66,8 +66,8 @@ The seven besides the lake are at most 1024 px wide. That is enough for their pl
 - The admin secret and all passwords are in a password manager, never in this repository.
 
 ## Upload to a German server
-- The job `hosting` in the workflow uploads the same site by FTPS. It is off until the variable `HOSTING_URL` is set.
-- Secrets: `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`, `TEST_MAILBOX`. The FTP user should only reach the folder of the site.
+- The job `hosting` in the workflow uploads the same site by FTPS. It runs while the variable `HOSTING` is `on`.
+- Secrets: `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`, `TEST_MAILBOX`. The site is at `https://<FTP_HOST>/editor-demo/`. The FTP user should only reach the folder of the site.
 - `scripts/upload.sh` sends new pictures first, then the pages, and deletes old files last. It compares every file size and never touches a folder that holds something else.
 - `node scripts/check-hosting.mjs <address>` checks certificate, HTTP/2, compression, cache rules and the 404 page.
 

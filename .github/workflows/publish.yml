@@ -65,10 +65,22 @@ jobs:
 
   # The same site on the German server. It checks and builds for itself, so neither place waits for the other
   hosting:
-    if: vars.HOSTING_URL != ''
+    if: vars.HOSTING == 'on'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # The technical address of the account. FTP_HOST is a secret, so GitHub hides it in the public log
+      SITE_URL: https://${{ secrets.FTP_HOST }}/editor-demo/
     steps:
+      - name: Sind alle Zugangsdaten da?
+        run: |
+          [[ "$FTP_HOST" =~ ^w0[0-9a-z]+\.kasserver\.com$ ]] || { echo "::error::FTP_HOST muss so aussehen: w0xxxxxx.kasserver.com, ohne ftp:// und ohne Leerzeichen"; exit 1; }
+          [[ -n "$FTP_USER" && -n "$LFTP_PASSWORD" ]] || { echo "::error::FTP_USER oder FTP_PASSWORD fehlt"; exit 1; }
+          [[ "$FTP_USER" != "${FTP_HOST%%.*}" ]] || { echo "::error::FTP_USER ist der Hauptzugang. Bitte den neuen, eingeschränkten FTP-Benutzer eintragen"; exit 1; }
+        env: &login
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       - uses: actions/checkout@v7
         with:
           ref: main
@@ -80,22 +92,16 @@ jobs:
         run: node scripts/reset-demo.mjs --no-push
       - run: npm ci
       - run: npm run build
-        env:
-          SITE_URL: ${{ vars.HOSTING_URL }}
       - run: npm test
       - run: sed "s#__BASE__#$(node -p 'new URL(process.env.SITE_URL).pathname')#g" hosting/.htaccess > dist/.htaccess
-        env:
-          SITE_URL: ${{ vars.HOSTING_URL }}
       - if: inputs.pruefung == 'formular'
-        run: sed "s/__MAILBOX__/$TEST_MAILBOX/" hosting/kontakt-test.php > dist/kontakt-test.php
+        run: sed "s/__MAILBOX__/$TEST_MAILBOX/; s/__FTP_HOST__/$FTP_HOST/" hosting/kontakt-test.php > dist/kontakt-test.php
         env:
           TEST_MAILBOX: ${{ secrets.TEST_MAILBOX }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
       - run: command -v lftp || (sudo apt-get install -y -q lftp || (sudo apt-get update -q && sudo apt-get install -y -q lftp)) > /dev/null
       - run: bash scripts/upload.sh ${{ inputs.pruefung == 'abbruch' && 'break' || 'send' }}
-        env: &login
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USER: ${{ secrets.FTP_USER }}
-          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        env: *login
       - if: inputs.pruefung == 'zugriff'
         run: bash scripts/upload.sh look
         env: *login

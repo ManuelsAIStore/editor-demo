@@ -3,6 +3,8 @@
 // It is only online while the workflow runs with "formular"; the next normal upload removes it.
 declare(strict_types=1);
 $mailbox = '__MAILBOX__';
+// The server's own address: a mail in the name of another domain would look forged. The reply goes to the visitor
+$sender = 'formular@' . '__FTP_HOST__';
 $errors = [];
 $sent = false;
 $field = fn(string $name): string => trim(is_string($_POST[$name] ?? null) ? $_POST[$name] : '');
@@ -16,14 +18,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // The field nobody sees: only robots fill it in
     if (!$errors && $field('website') === '') {
         $headers = [
-            'From' => "Musterpraxis Demo <$mailbox>",
+            'From' => "Musterpraxis Demo <$sender>",
             'Reply-To' => $email,
             'MIME-Version' => '1.0',
             'Content-Type' => 'text/plain; charset=utf-8',
             'Content-Transfer-Encoding' => 'base64',
         ];
         $text = "Name: $name\nE-Mail: $email\n\n$message\n";
-        $sent = mail($mailbox, mb_encode_mimeheader('Testnachricht über das Formular', 'UTF-8'), chunk_split(base64_encode($text)), $headers, "-f$mailbox");
+        $sent = mail($mailbox, mb_encode_mimeheader('Testnachricht über das Formular', 'UTF-8'), chunk_split(base64_encode($text)), $headers);
         if (!$sent) $errors[] = 'Die Nachricht konnte nicht gesendet werden. Bitte rufen Sie uns an.';
     }
 }

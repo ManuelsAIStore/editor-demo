@@ -1,0 +1,17 @@
+{
+  "bild": {
+    "datei": "/src/assets/photos/stuhl-mit-pflanze.webp",
+    "beschreibung": "Hellblauer Stuhl mit weißem Kissen neben einer grünen Pflanze"
+  },
+  "einleitung": "Ich bin Maria Muster, Fachärztin für Frauenheilkunde und Geburtshilfe. Seit 2014 führe ich die Musterpraxis.",
+  "abschnitte": [
+    {
+      "ueberschrift": "Mir ist wichtig, dass Sie alles fragen können",
+      "text": "Viele Fragen kommen erst im Gespräch auf. Deshalb plane ich für jeden Termin genug Zeit ein und erkläre Befunde so, dass Sie zu Hause noch wissen, was sie bedeuten."
+    },
+    {
+      "ueberschrift": "Mein Weg hierher",
+      "text": "Nach dem Studium habe ich zehn Jahre in einer Klinik gearbeitet, zuletzt als Oberärztin in der Geburtshilfe. In der eigenen Praxis kann ich Frauen über viele Jahre begleiten."
+    }
+  ]
+}

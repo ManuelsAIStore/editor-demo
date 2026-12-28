@@ -1,0 +1,33 @@
+{
+  "eintraege": [
+    {
+      "name": "Vorsorge Plus",
+      "preis": 89,
+      "punkte": [
+        "Gespräch von 30 Minuten",
+        "Beratung zu Impfungen und Krebs in der Familie",
+        "Ultraschall der Brust",
+        "Schriftliche Zusammenfassung für Sie"
+      ]
+    },
+    {
+      "name": "Schwangerschaft Plus",
+      "preis": 129,
+      "punkte": [
+        "Zwei zusätzliche Gesprächstermine",
+        "Schriftliche Zusammenfassung für Sie",
+        "Beratung zu Ernährung und Bewegung"
+      ]
+    },
+    {
+      "name": "Wechseljahre Plus",
+      "preis": 75,
+      "punkte": [
+        "Gespräch von 45 Minuten",
+        "Auswertung Ihrer Notizen",
+        "Plan für die nächsten drei Monate",
+        "Kurzes Telefonat nach sechs Wochen"
+      ]
+    }
+  ]
+}

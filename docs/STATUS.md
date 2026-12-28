@@ -1,0 +1,66 @@
+# Status
+
+Musterpraxis is the demo of a website with an editor. The practice, its people, prices and texts are invented. This repository is public: no client names, no private addresses, no passwords.
+
+## Addresses
+| What | Where |
+|---|---|
+| Demo | https://manuelsaistore.github.io/editor-demo/ |
+| Editor | https://manuelsaistore.github.io/editor-demo/admin/ |
+| Publishing runs | https://github.com/ManuelsAIStore/editor-demo/actions |
+
+## How it works
+- The content lives in `content/*.json`, the pictures in `src/assets/photos/`. The editor (Sveltia CMS 5.19.0) changes both; every save is a commit to `main`.
+- `.github/workflows/publish.yml` checks, builds and publishes after every push. If a check fails, the site that is online stays.
+- The limits stand in `src/lib/limits.ts`, the build checks them (`src/lib/schema.ts`), the editor shows them (`public/admin/config.yml`). `npm test` fails if the two differ.
+- The first and last day of the notice bar are checked in the visitor's browser with the date in Germany (`public/notice.js`), so it comes and goes without a new publish.
+- The demo is hidden from search engines (noindex on every page and on the editor).
+- For another server, build with its address: `SITE_URL=https://demo.example.de/ npm run build`.
+
+## Reset
+- In the browser: Actions, "Website veröffentlichen", "Run workflow", tick the reset box.
+- On the computer: `npm run reset-demo`.
+- The start state is in `scripts/demo-start/`. Reload an open editor after a reset.
+
+## Commands
+- `npm run build`, `npm test`, `npm run types`
+- `node scripts/serve.mjs dist 4330` shows the built site at http://localhost:4330/editor-demo/
+- `node scripts/variant.mjs longest` (also shortest, one, ten, none, notice), then `node scripts/check-layout.mjs longest ...`: extreme content at 390, 768 and 1440 px in Chromium and WebKit
+- `node scripts/check-editor.mjs`: wrong entries and a 5 MB photo in the real editor, on a copy in the test browser
+- `node scripts/check-page.mjs [address]`: accessibility, menu, mouse and finger, requests to other servers
+- `node scripts/check-notice.mjs`: the notice bar around midnight
+- `node scripts/lighthouse.mjs <address> <phone|computer>`: median of 3
+- `node scripts/measure-save.mjs`: time from save to page, a refused save, the reset
+
+## Licences
+| Package | Version | Licence | Use |
+|---|---|---|---|
+| Astro | 7.5.3 | MIT | builds the site |
+| sharp | 0.35.6 | Apache 2.0 (its libvips: LGPL 3.0) | makes the picture sizes, not part of the site |
+| Zod | 4 | MIT | checks the content |
+| Sveltia CMS | 5.19.0 | MIT | the editor, loaded from unpkg.com on `/admin/` only |
+| Figtree | | SIL OFL 1.1, text in `src/assets/fonts/OFL.txt` | font, on our own address |
+| Playwright, TypeScript | | Apache 2.0 | tests only |
+| axe-core/playwright | | MPL 2.0 | tests only |
+| @astrojs/check | | MIT | tests only |
+| yaml | | ISC | tests only |
+
+### Pictures
+All eight are CC0 1.0 (free to use, no credit needed). No people in them.
+
+| File | Source |
+|---|---|
+| see-mit-bergen | Wikimedia Commons, "Austrian mountains over a lake (Unsplash)" |
+| wartezimmer | Kristin Hardwick, stocksnap.io/photo/interior-design-HIH67XC5G0 |
+| besprechungsraum | Breather, stocksnap.io/photo/approvedinterior-design-XNKIHJBIQD |
+| pflanze-auf-dem-tisch | Kristin Hardwick, stocksnap.io/photo/house-plant-MUNCW5ZFUZ |
+| gruenlilie-am-fenster | Kristin Hardwick, stocksnap.io/photo/potted-plant-03RGWASUK1 |
+| wasserpflanzen-am-ufer | Matt Moloney, stocksnap.io/photo/pond-reeds-FVI3AHTCKF |
+| graeser-am-ufer | rawpixel.com/image/3283503 |
+| stuhl-mit-pflanze | rawpixel.com/image/5965002 |
+
+The seven besides the lake are at most 1024 px wide. That is enough for their places, not for the large picture at the top.
+
+## Open
+- Part A (test of the German hosting) starts when the account is ready
+- Sign-in Worker: address and permission for the demo address

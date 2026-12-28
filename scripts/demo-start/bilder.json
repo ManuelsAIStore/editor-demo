@@ -1,0 +1,14 @@
+{
+  "titelbild": {
+    "datei": "/src/assets/photos/see-mit-bergen.webp",
+    "beschreibung": "Ein stiller See zwischen bewaldeten Bergen, im Wasser spiegelt sich der Himmel"
+  },
+  "raum1": {
+    "datei": "/src/assets/photos/wartezimmer.webp",
+    "beschreibung": "Wartezimmer mit weißen Sofas, einem grauen Sessel und einem Bild an der Wand"
+  },
+  "raum2": {
+    "datei": "/src/assets/photos/besprechungsraum.webp",
+    "beschreibung": "Heller Raum mit einem weißen Tisch und sechs Stühlen"
+  }
+}

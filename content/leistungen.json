@@ -1,0 +1,87 @@
+{
+  "eintraege": [
+    {
+      "sichtbar": true,
+      "name": "Vorsorge",
+      "kurztext": "Einmal im Jahr die Krebsfrüherkennung, dazu Zeit für alles, was Sie gerade beschäftigt.",
+      "bild": {
+        "datei": "/src/assets/photos/wasserpflanzen-am-ufer.webp",
+        "beschreibung": "Wasserpflanzen im See, dahinter ein bewaldeter Hügel"
+      },
+      "abschnitte": [
+        {
+          "ueberschrift": "So läuft der Termin ab",
+          "text": "Zuerst sprechen wir miteinander: über Beschwerden, Medikamente und Ihre Fragen. Danach folgt die Untersuchung. Planen Sie etwa 30 Minuten ein."
+        },
+        {
+          "ueberschrift": "Was Sie mitbringen",
+          "text": "Ihre Versichertenkarte, eine Liste Ihrer Medikamente und, falls vorhanden, Befunde aus anderen Praxen."
+        }
+      ]
+    },
+    {
+      "sichtbar": true,
+      "name": "Schwangerschaft",
+      "kurztext": "Wir begleiten Sie vom ersten Ultraschall bis zur Nachsorge nach der Geburt.",
+      "bild": {
+        "datei": "/src/assets/photos/graeser-am-ufer.webp",
+        "beschreibung": "Grüne Gräser am Ufer, dahinter ruhiges blaues Wasser"
+      },
+      "abschnitte": [
+        {
+          "ueberschrift": "Ihre Termine",
+          "text": "In den ersten Monaten sehen wir uns alle vier Wochen, gegen Ende der Schwangerschaft alle zwei Wochen. Die Ergebnisse tragen wir in Ihren Mutterpass ein."
+        },
+        {
+          "ueberschrift": "Zusammen mit Ihrer Hebamme",
+          "text": "Die Vorsorge können Sie zwischen Ihrer Hebamme und uns aufteilen. Den Ultraschall machen wir. Suchen Sie sich möglichst früh eine Hebamme."
+        }
+      ]
+    },
+    {
+      "sichtbar": true,
+      "name": "Verhütung",
+      "kurztext": "Mit oder ohne Hormone: Wir finden gemeinsam heraus, was zu Ihnen und Ihrem Alltag passt.",
+      "bild": {
+        "datei": "/src/assets/photos/gruenlilie-am-fenster.webp",
+        "beschreibung": "Grünlilie in einem weißen Topf auf einem dunklen Holztisch"
+      },
+      "abschnitte": [
+        {
+          "ueberschrift": "Beratung vor der Entscheidung",
+          "text": "Wir vergleichen mit Ihnen Sicherheit, Nebenwirkungen und Kosten. Sie entscheiden in Ruhe, auch gern erst nach dem Termin."
+        }
+      ]
+    },
+    {
+      "sichtbar": true,
+      "name": "Wechseljahre",
+      "kurztext": "Hitzewallungen, schlechter Schlaf, Stimmungswechsel: Wir nehmen Ihre Beschwerden ernst.",
+      "bild": {
+        "datei": "/src/assets/photos/pflanze-auf-dem-tisch.webp",
+        "beschreibung": "Kleine grüne Pflanze in einem weißen Topf auf einem weißen Tisch"
+      },
+      "abschnitte": [
+        {
+          "ueberschrift": "Erst verstehen, dann behandeln",
+          "text": "Schreiben Sie zwei Wochen lang auf, welche Beschwerden Sie wann haben. Mit diesen Notizen besprechen wir, welche Behandlung für Sie infrage kommt."
+        }
+      ]
+    },
+    {
+      "sichtbar": false,
+      "name": "Kinderwunsch",
+      "kurztext": "Ein erstes Gespräch für Paare, die sich ein Kind wünschen.",
+      "bild": {
+        "datei": "/src/assets/photos/graeser-am-ufer.webp",
+        "beschreibung": "Grüne Gräser am Ufer, dahinter ruhiges blaues Wasser"
+      },
+      "abschnitte": [
+        {
+          "ueberschrift": "Kommen Sie gern zu zweit",
+          "text": "Im ersten Gespräch klären wir, welche Untersuchungen sinnvoll sind und was Sie selbst tun können."
+        }
+      ]
+    }
+  ]
+}

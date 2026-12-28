@@ -1,0 +1,324 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.19.0/schema/sveltia-cms.json
+# The editor (Sveltia CMS). Every save is a commit; GitHub Actions then builds and publishes the site.
+# The build checks every field again (src/lib/schema.ts). tests/editor.test.ts keeps the two in step.
+
+backend:
+  name: github
+  repo: ManuelsAIStore/editor-demo
+  branch: main
+  auth_type: additions
+  # The sign-in Worker of the earlier sveltia-demo, in Manuel's own Cloudflare account
+  base_url: https://SIGN-IN-WORKER.example.com
+  commit_messages:
+    create: 'Editor: {{collection}} "{{slug}}" angelegt ({{author-name}})'
+    update: 'Editor: {{collection}} "{{slug}}" geändert ({{author-name}})'
+    delete: 'Editor: {{collection}} "{{slug}}" gelöscht ({{author-name}})'
+    uploadMedia: 'Editor: Bild "{{path}}" hochgeladen ({{author-name}})'
+    deleteMedia: 'Editor: Bild "{{path}}" gelöscht ({{author-name}})'
+
+publish_mode: simple
+app_title: Musterpraxis
+site_url: https://manuelsaistore.github.io/editor-demo/
+logo_url: https://manuelsaistore.github.io/editor-demo/i/icon.svg
+editor:
+  preview: false
+
+media_folder: /src/assets/photos
+public_folder: /src/assets/photos
+
+# Pictures are made smaller in the browser before they are saved
+media_libraries:
+  all:
+    max_file_size: 20971520
+    slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
+        height: 2048
+
+collections:
+  - name: website
+    label: Website
+    files:
+      - name: hinweis
+        label: Hinweisleiste
+        file: content/hinweis.json
+        fields:
+          - name: an
+            label: Hinweis anzeigen
+            hint: 'Eine Leiste ganz oben auf der Website, zum Beispiel für Urlaub oder Vertretung. Wenn sie eingeschaltet ist, erscheint sie am ersten Tag und verschwindet nach dem letzten Tag von selbst.'
+            widget: boolean
+            required: false
+          - name: text
+            label: Text
+            hint: Ein oder zwei kurze Sätze.
+            widget: string
+            maxlength: 120
+            pattern: &text ['^(?=[\s\S]*\S)[^\u2013\u2014]*$', 'Bitte Text eingeben, aber ohne Gedankenstrich. Nehmen Sie stattdessen ein Komma, einen Punkt oder „bis“. Der kurze Bindestrich ist erlaubt.']
+          - name: von
+            label: Erster Tag
+            hint: Ab diesem Tag ist der Hinweis zu sehen.
+            widget: datetime
+            type: date
+            format: YYYY-MM-DD
+          - name: bis
+            label: Letzter Tag
+            hint: Nach diesem Tag verschwindet der Hinweis. Der letzte Tag darf nicht vor dem ersten liegen.
+            widget: datetime
+            type: date
+            format: YYYY-MM-DD
+
+      - name: sprechzeiten
+        label: Sprechzeiten
+        file: content/sprechzeiten.json
+        fields:
+          - name: zeiten
+            label: Sprechzeiten
+            label_singular: Tag
+            hint: Für jeden Tag ein Eintrag. Die Reihenfolge ändern Sie durch Ziehen.
+            widget: list
+            min: 1
+            summary: '{{tag}}: {{zeiten}}'
+            fields:
+              - name: tag
+                label: Tag
+                hint: 'Zum Beispiel: Montag'
+                widget: string
+                maxlength: 20
+                pattern: *text
+              - name: zeiten
+                label: Zeiten
+                hint: 'Zum Beispiel: 8 bis 12 und 14 bis 17 Uhr'
+                widget: string
+                maxlength: 40
+                pattern: *text
+          - name: zusatz
+            label: Zusatz
+            hint: Ein Satz unter den Sprechzeiten. Das Feld kann leer bleiben.
+            widget: string
+            maxlength: 120
+            required: false
+            pattern: *text
+
+      - name: neuigkeiten
+        label: Neuigkeiten
+        file: content/neuigkeiten.json
+        fields:
+          - name: eintraege
+            label: Neuigkeiten
+            label_singular: Neuigkeit
+            hint: Auf der Website stehen die drei neuesten, sortiert nach Datum. Ältere bleiben hier gespeichert.
+            widget: list
+            required: false
+            collapsed: true
+            add_to_top: true
+            summary: "{{datum | date('DD.MM.YYYY')}}: {{titel}}"
+            fields:
+              - name: datum
+                label: Datum
+                hint: Steht bei der Neuigkeit und bestimmt die Reihenfolge. Die Neuigkeit erscheint etwa ein bis zwei Minuten nach dem Speichern, auch wenn das Datum in der Zukunft liegt.
+                widget: datetime
+                type: date
+                format: YYYY-MM-DD
+              - name: titel
+                label: Titel
+                hint: 'Zum Beispiel: Dienstags bis 19 Uhr geöffnet'
+                widget: string
+                maxlength: 60
+                pattern: *text
+              - name: text
+                label: Text
+                hint: Zwei bis vier Sätze.
+                widget: text
+                maxlength: 400
+                pattern: *text
+              - name: bild
+                label: Bild
+                hint: Freiwillig. Ein Bild im Querformat passt am besten.
+                widget: object
+                required: false
+                fields: &bild
+                  - name: datei
+                    label: Bild
+                    hint: JPG, PNG oder WebP. Große Fotos werden beim Hochladen automatisch verkleinert.
+                    widget: image
+                    accept: image/jpeg,image/png,image/webp
+                  - name: beschreibung
+                    label: Was ist auf dem Bild zu sehen?
+                    hint: Ein kurzer Satz. Er wird Menschen vorgelesen, die das Bild nicht sehen können.
+                    widget: string
+                    maxlength: 150
+                    pattern: *text
+
+      - name: leistungen
+        label: Leistungen
+        file: content/leistungen.json
+        fields:
+          - name: eintraege
+            label: Leistungen
+            label_singular: Leistung
+            hint: Die Reihenfolge hier ist auch die Reihenfolge auf der Website. Sie ändern sie durch Ziehen.
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{name}}'
+            fields:
+              - name: sichtbar
+                label: Auf der Website anzeigen
+                hint: Ausgeschaltet bleibt die Leistung hier gespeichert, Besucher sehen sie aber nicht.
+                widget: boolean
+                default: true
+                required: false
+              - name: name
+                label: Name
+                hint: 'Zum Beispiel: Vorsorge'
+                widget: string
+                maxlength: 40
+                pattern: *text
+              - name: kurztext
+                label: Kurztext
+                hint: Ein oder zwei Sätze, die immer zu sehen sind.
+                widget: text
+                maxlength: 160
+                pattern: *text
+              - name: bild
+                label: Bild
+                hint: Ein Bild im Querformat passt am besten.
+                widget: object
+                fields: *bild
+              - name: abschnitte
+                label: Abschnitte
+                label_singular: Abschnitt
+                hint: Der ausführliche Text. Er öffnet sich, wenn jemand auf „Mehr zum Thema …“ klickt.
+                widget: list
+                min: 1
+                collapsed: true
+                summary: '{{ueberschrift}}'
+                fields: &abschnitt
+                  - name: ueberschrift
+                    label: Überschrift
+                    hint: Sagt in wenigen Worten, worum es im Abschnitt geht.
+                    widget: string
+                    maxlength: 60
+                    pattern: *text
+                  - name: text
+                    label: Text
+                    hint: Für einen neuen Gedanken legen Sie einen neuen Abschnitt an.
+                    widget: text
+                    maxlength: 600
+                    pattern: *text
+
+      - name: pakete
+        label: Gesundheitspakete
+        file: content/pakete.json
+        fields:
+          - name: eintraege
+            label: Gesundheitspakete
+            label_singular: Paket
+            hint: Die Reihenfolge ändern Sie durch Ziehen.
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{name}}: {{preis}} €'
+            fields:
+              - name: name
+                label: Name
+                hint: 'Zum Beispiel: Vorsorge Plus'
+                widget: string
+                maxlength: 40
+                pattern: *text
+              - name: preis
+                label: Preis in Euro
+                hint: Nur die Zahl. Das Eurozeichen steht auf der Website von selbst dahinter.
+                widget: number
+                value_type: float
+                min: 0
+                max: 9999
+                step: 0.01
+              - name: punkte
+                label: Was ist enthalten?
+                label_singular: Punkt
+                hint: 3 bis 5 kurze Punkte.
+                widget: list
+                min: 3
+                max: 5
+                field:
+                  name: punkt
+                  label: Punkt
+                  hint: 'Zum Beispiel: Gespräch von 30 Minuten'
+                  widget: string
+                  maxlength: 60
+                  pattern: *text
+
+      - name: fragen
+        label: Häufige Fragen
+        file: content/fragen.json
+        fields:
+          - name: eintraege
+            label: Häufige Fragen
+            label_singular: Frage
+            hint: Die Reihenfolge ändern Sie durch Ziehen.
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{frage}}'
+            fields:
+              - name: frage
+                label: Frage
+                hint: So kurz, wie eine Patientin sie stellen würde.
+                widget: string
+                maxlength: 80
+                pattern: *text
+              - name: antwort
+                label: Antwort
+                hint: Zuerst die Antwort, dann die Einzelheiten.
+                widget: text
+                maxlength: 400
+                pattern: *text
+
+      - name: ueber-mich
+        label: Über mich
+        file: content/ueber-mich.json
+        fields:
+          - name: bild
+            label: Bild
+            hint: Ein Bild im Hochformat passt am besten.
+            widget: object
+            fields: *bild
+          - name: einleitung
+            label: Einleitung
+            hint: Ein oder zwei Sätze, wer Sie sind.
+            widget: text
+            maxlength: 200
+            pattern: *text
+          - name: abschnitte
+            label: Abschnitte
+            label_singular: Abschnitt
+            hint: Jeder Abschnitt hat eine eigene Überschrift.
+            widget: list
+            min: 1
+            collapsed: true
+            summary: '{{ueberschrift}}'
+            fields: *abschnitt
+
+      - name: bilder
+        label: Bilder
+        file: content/bilder.json
+        fields:
+          - name: titelbild
+            label: Titelbild
+            hint: Das große Bild ganz oben. Querformat, am besten 2000 Pixel breit oder mehr. Oben und unten wird etwas abgeschnitten.
+            widget: object
+            fields: *bild
+          - name: raum1
+            label: Räume, links
+            hint: Ein Bild im Querformat passt am besten.
+            widget: object
+            fields: *bild
+          - name: raum2
+            label: Räume, rechts
+            hint: Ein fast quadratisches Bild passt am besten.
+            widget: object
+            fields: *bild

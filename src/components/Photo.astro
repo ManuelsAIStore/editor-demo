@@ -1,0 +1,19 @@
+---
+import type { Photo } from '../lib/schema';
+import { picture } from '../lib/photos';
+interface Props {
+  photo: Photo;
+  /** Width divided by height of the box the picture fills */
+  box: number;
+  /** How wide the box is: 'up to this window width: this wide', the last one without a window width */
+  sizes: [string | null, string][];
+  first?: boolean;
+}
+const { photo, box, sizes, first = false } = Astro.props;
+const { src, srcset, width, height } = picture(photo.datei);
+// A picture wider than its box is drawn wider than the box and cut off, so it needs a larger file
+const zoom = Math.max(1, width / height / box);
+const all = sizes.map(([media, size]) => `${media ? `(max-width: ${media}) ` : ''}${zoom > 1.02 ? `calc((${size}) * ${zoom.toFixed(2)})` : size}`).join(', ');
+---
+
+<img {src} {srcset} sizes={all} {width} {height} alt={photo.beschreibung} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} decoding={first ? undefined : 'async'} />

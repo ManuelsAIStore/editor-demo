@@ -1,0 +1,14 @@
+---
+import Header from '../components/Header.astro';
+import Base from '../layouts/Base.astro';
+import { link } from '../lib/site';
+---
+
+<Base title="Seite nicht gefunden: Musterpraxis (Demo)">
+  <Header slot="header" />
+  <div class="in lost">
+    <h1>Diese Seite gibt es nicht</h1>
+    <p class="lead">Vielleicht hat sich die Adresse geändert.</p>
+    <p class="go"><a class="btn" href={link('')}>Zur Startseite</a></p>
+  </div>
+</Base>

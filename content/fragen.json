@@ -1,0 +1,24 @@
+{
+  "eintraege": [
+    {
+      "frage": "Nehmen Sie neue Patientinnen auf?",
+      "antwort": "Ja. Rufen Sie uns an, wir suchen gemeinsam einen Termin. Für die erste Vorsorge warten Sie zurzeit etwa vier Wochen."
+    },
+    {
+      "frage": "Was mache ich bei akuten Beschwerden?",
+      "antwort": "Rufen Sie morgens ab 8 Uhr an, wir geben Ihnen möglichst noch am selben Tag einen Termin. Außerhalb der Sprechzeiten hilft der ärztliche Bereitschaftsdienst unter 116 117. In Lebensgefahr wählen Sie immer sofort die 112."
+    },
+    {
+      "frage": "Kann ich jemanden mitbringen?",
+      "antwort": "Gern. Ihre Begleitung kann beim Gespräch dabei sein oder im Wartezimmer auf Sie warten."
+    },
+    {
+      "frage": "Wie sage ich einen Termin ab?",
+      "antwort": "Ein Anruf genügt, am besten einen Tag vorher. So können wir den Termin einer anderen Patientin geben."
+    },
+    {
+      "frage": "Ist die Praxis barrierefrei?",
+      "antwort": "Ja. Der Eingang hat keine Stufen, und im Haus gibt es einen Aufzug. Parkplätze finden Sie direkt vor der Tür."
+    }
+  ]
+}

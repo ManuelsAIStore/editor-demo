@@ -1,0 +1,25 @@
+{
+  "zeiten": [
+    {
+      "tag": "Montag",
+      "zeiten": "8 bis 12 und 14 bis 17 Uhr"
+    },
+    {
+      "tag": "Dienstag",
+      "zeiten": "8 bis 12 und 15 bis 19 Uhr"
+    },
+    {
+      "tag": "Mittwoch",
+      "zeiten": "8 bis 12 Uhr"
+    },
+    {
+      "tag": "Donnerstag",
+      "zeiten": "8 bis 12 und 14 bis 17 Uhr"
+    },
+    {
+      "tag": "Freitag",
+      "zeiten": "8 bis 13 Uhr"
+    }
+  ],
+  "zusatz": "Bitte vereinbaren Sie vor jedem Besuch einen Termin."
+}

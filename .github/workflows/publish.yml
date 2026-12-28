@@ -1,0 +1,59 @@
+# Every save in the editor is a push to main: check, build, publish. If a check fails, the site that is online stays.
+name: Website veröffentlichen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: Demo auf den Anfangszustand zurücksetzen
+        type: boolean
+        default: false
+
+# A newer save waits for the one before it. Only the newest waiting one runs
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Always the newest state, also if this run had to wait
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - if: inputs.reset
+        run: |
+          git config user.name 'Demo'
+          git config user.email 'demo@example.com'
+          node scripts/reset-demo.mjs
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

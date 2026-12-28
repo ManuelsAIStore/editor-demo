@@ -1,0 +1,114 @@
+---
+import Header from '../components/Header.astro';
+import Photo from '../components/Photo.astro';
+import Sections from '../components/Sections.astro';
+import Base from '../layouts/Base.astro';
+import { bilder, euro, fragen, leistungen, longDate, neuigkeiten, pakete, sprechzeiten, ueberMich } from '../lib/content';
+import { PRACTICE } from '../lib/site';
+// No single box left over where it can be avoided: 4 become 2 and 2, 10 become five pairs
+const columns = (count: number) => (count === 1 ? 1 : count === 2 || (count % 3 === 1 && count % 2 === 0) ? 2 : 3);
+---
+
+<Base title="Musterpraxis: Frauenarztpraxis in Musterstadt (Demo)" description="Demo-Website einer erfundenen Frauenarztpraxis.">
+  <Header home slot="header" />
+
+  <div class="hero"><Photo photo={bilder.titelbild} box={2.4} sizes={[[null, '100vw']]} first /></div>
+  <div class="in welcome">
+    <div>
+      <h1>Frauenarztpraxis {PRACTICE.doctor} in Musterstadt</h1>
+      <p class="lead">Vorsorge, Schwangerschaft, Verhütung und Wechseljahre: Wir nehmen uns Zeit für Sie und Ihre Fragen.</p>
+      <p class="go"><a class="btn" href="#kontakt">Termin vereinbaren</a>{leistungen.length > 0 && <a class="quiet" href="#leistungen">Alle Leistungen ansehen</a>}</p>
+    </div>
+    <section id="sprechzeiten" class="hours">
+      <h2>Sprechzeiten</h2>
+      <dl>{sprechzeiten.zeiten.map(({ tag, zeiten }) => <div><dt>{tag}</dt><dd>{zeiten}</dd></div>)}</dl>
+      {sprechzeiten.zusatz && <p>{sprechzeiten.zusatz}</p>}
+    </section>
+  </div>
+
+  {neuigkeiten.length > 0 && (
+    <section id="neuigkeiten" class="tint"><div class="in">
+      <h2>Neuigkeiten</h2>
+      <div class="news">
+        {neuigkeiten.map(({ datum, titel, text, bild }) => (
+          <article class:list={[bild && 'with-picture']}>
+            <time datetime={datum}>{longDate(datum)}</time>
+            <div><h3>{titel}</h3><p class="lines">{text}</p></div>
+            {bild && <div class="pic"><Photo photo={bild} box={1.5} sizes={[['760px', 'calc(100vw - 40px)'], [null, '240px']]} /></div>}
+          </article>
+        ))}
+      </div>
+    </div></section>
+  )}
+
+  {leistungen.length > 0 && (
+    <section id="leistungen"><div class="in">
+      <h2>Leistungen</h2>
+      <div class="services">
+        {leistungen.map(({ name, kurztext, bild, abschnitte }) => (
+          <article>
+            <div class="pic"><Photo photo={bild} box={1.5} sizes={[['760px', 'calc(100vw - 40px)'], ['1240px', '34vw'], [null, '395px']]} /></div>
+            <div>
+              <h3>{name}</h3>
+              <p class="lead">{kurztext}</p>
+              <details><summary><b>Mehr zum Thema {name}</b><span aria-hidden="true"></span></summary><Sections sections={abschnitte} level="h4" /></details>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div></section>
+  )}
+
+  {pakete.eintraege.length > 0 && (
+    <section id="pakete" class="tint"><div class="in">
+      <h2>Gesundheitspakete</h2>
+      <p class="lead">Zusätzliche Leistungen, die Sie selbst bezahlen. Die Preise sind Richtwerte: Vor der Behandlung bekommen Sie einen schriftlichen Kostenplan nach der Gebührenordnung für Ärzte (GOÄ).</p>
+      <ul class={`packs c${columns(pakete.eintraege.length)}`}>
+        {pakete.eintraege.map(({ name, preis, punkte }) => (
+          <li><h3>{name}</h3><p class="price">{euro(preis)}</p><ul>{punkte.map((punkt) => <li>{punkt}</li>)}</ul></li>
+        ))}
+      </ul>
+    </div></section>
+  )}
+
+  <section id="ueber-mich"><div class="in about">
+    <div class="pic"><Photo photo={ueberMich.bild} box={0.8} sizes={[['760px', 'calc(100vw - 40px)'], ['1240px', '36vw'], [null, '430px']]} /></div>
+    <div>
+      <h2>Über mich</h2>
+      <p class="lead">{ueberMich.einleitung}</p>
+      <Sections sections={ueberMich.abschnitte} level="h3" />
+    </div>
+  </div></section>
+
+  <div class="in rooms">
+    <div class="pic"><Photo photo={bilder.raum1} box={1.6} sizes={[['760px', 'calc(100vw - 40px)'], [null, 'min(58vw, 710px)']]} /></div>
+    <div class="pic"><Photo photo={bilder.raum2} box={1.1} sizes={[['760px', 'calc(100vw - 40px)'], [null, 'min(40vw, 470px)']]} /></div>
+  </div>
+
+  {fragen.eintraege.length > 0 && (
+    <section id="fragen"><div class="in narrow">
+      <h2>Häufige Fragen</h2>
+      <div class="qs">
+        {fragen.eintraege.map(({ frage, antwort }) => <details name="frage"><summary><b>{frage}</b><span aria-hidden="true"></span></summary><p class="lines">{antwort}</p></details>)}
+      </div>
+    </div></section>
+  )}
+
+  <footer class="footer" slot="footer">
+    <section id="kontakt"><div class="in contact">
+      <div>
+        <h2>Termin vereinbaren</h2>
+        <p class="lead">Rufen Sie uns während der Sprechzeiten an oder schreiben Sie uns.</p>
+      </div>
+      <address>
+        <a class="phone" href={PRACTICE.phoneLink}>{PRACTICE.phone}</a>
+        <a href={`mailto:${PRACTICE.email}`}>{PRACTICE.email}</a>
+        <span>{PRACTICE.street}<br />{PRACTICE.town}</span>
+      </address>
+    </div></section>
+    <div class="in law">
+      <p>Demo-Website: alle Angaben sind erfunden</p>
+      <p>Website von <a href="https://manuellunz.com" target="_blank" rel="nofollow noopener">manuellunz.com</a><a class="legal" href="https://manuellunz.com/de/impressum" target="_blank" rel="nofollow noopener">Impressum</a></p>
+    </div>
+  </footer>
+</Base>

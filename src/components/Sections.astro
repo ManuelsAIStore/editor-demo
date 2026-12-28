@@ -1,0 +1,8 @@
+---
+interface Props { sections: { ueberschrift: string; text: string }[]; level: 'h3' | 'h4' }
+const { sections, level: Heading } = Astro.props;
+---
+
+<div class="sections">
+  {sections.map(({ ueberschrift, text }) => <div><Heading>{ueberschrift}</Heading><p class="lines">{text}</p></div>)}
+</div>

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.scratch/
+qa-output/
+test-results/
+
+# Made by scripts/prepare.ts before every build
+public/p/
+src/generated/
+
+.env*
+
+# Names real clients. This repository is public, so the brief stays on this computer
+EDITOR-DEMO brief.md

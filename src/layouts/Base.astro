@@ -1,0 +1,37 @@
+---
+import '../styles/site.css';
+import font from '../assets/fonts/figtree-latin-wght-normal.woff2?url';
+import { hinweis, today } from '../lib/content';
+import { link } from '../lib/site';
+interface Props { title: string; description?: string }
+const { title, description } = Astro.props;
+const now = today();
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />
+    <link rel="icon" type="image/svg+xml" href={link('i/icon.svg')} />
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+    <slot name="header" />
+    {/* The switch is read when the site is built, the two dates when a visitor comes: notice.js runs before the bar is painted */}
+    {hinweis.an && (
+      <div class="notice" id="hinweis" role="note" data-von={hinweis.von} data-bis={hinweis.bis} hidden={now < hinweis.von || now > hinweis.bis}><p class="in">{hinweis.text}</p></div>
+      <script is:inline src={link('notice.js')} />
+    )}
+    <main id="inhalt" tabindex="-1"><slot /></main>
+    <slot name="footer" />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

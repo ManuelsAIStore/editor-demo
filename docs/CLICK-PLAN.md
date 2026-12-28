@@ -5,7 +5,7 @@ Button names are in German, as they stand in the editor.
 ## Before the call (2 minutes)
 1. Reset the demo: github.com/ManuelsAIStore/editor-demo, **Actions**, **Website veröffentlichen**, **Run workflow**, tick **Demo auf den Anfangszustand zurücksetzen**, **Run workflow**. Wait for the green tick.
 2. Put one photo in landscape format on the desktop, without people and without anything private in it: this demo is public.
-3. Open two tabs: the demo https://manuelsaistore.github.io/editor-demo/ and the editor https://manuelsaistore.github.io/editor-demo/admin/. Sign in once and check that all eight parts are there. Then sign out if you want to show the sign-in.
+3. Open two tabs: the demo https://demo.manuellunz.com/ and the editor https://demo.manuellunz.com/admin/. Sign in once and check that all eight parts are there. Then sign out if you want to show the sign-in.
 4. Turn off notifications on your computer.
 
 ## In the call

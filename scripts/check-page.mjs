@@ -2,7 +2,7 @@
 // Chromium and WebKit, 390 and 1440 px
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium, webkit } from '@playwright/test';
-const url = process.argv[2] ?? 'http://localhost:4330/editor-demo/';
+const url = process.argv[2] ?? 'http://localhost:4330/';
 let bad = 0;
 const say = (where, ok, what) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'BAD '} ${where}: ${what}`); };
 await Promise.all([chromium, webkit].map(async (type) => {

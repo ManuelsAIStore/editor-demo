@@ -5,7 +5,7 @@ import sharp from 'sharp';
 import { schemas } from '../src/lib/schema.ts';
 import { openEditor } from '../tests/editor-kit.mjs';
 
-const url = process.argv.slice(2).find((a) => a.startsWith('http')) ?? 'http://localhost:4330/editor-demo/admin/';
+const url = process.argv.slice(2).find((a) => a.startsWith('http')) ?? 'http://localhost:4330/admin/';
 const OUT = 'qa-output/editor';
 mkdirSync(OUT, { recursive: true });
 

@@ -1,7 +1,7 @@
 // node scripts/measure-save.mjs [address]: saves through GitHub's API, like the editor does, and measures the time until the public page shows it.
 // Three good saves, one that the build must refuse, then the reset by the button in GitHub Actions. About five minutes
 import { execFileSync } from 'node:child_process';
-const REPO = 'ManuelsAIStore/editor-demo', URL_ = process.argv[2] ?? 'https://manuelsaistore.github.io/editor-demo/';
+const REPO = 'ManuelsAIStore/editor-demo', URL_ = process.argv[2] ?? 'https://demo.manuellunz.com/';
 const gh = (args, input) => execFileSync('gh', args, { encoding: 'utf8', input }).trim();
 // Without a name GitHub signs with the private address of the account, and this repository is public
 const WHO = { name: 'Demo', email: 'demo@example.com' };

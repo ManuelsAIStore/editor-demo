@@ -13,7 +13,7 @@ await Promise.all([chromium, webkit].map(async (type) => {
   for (const [i, name] of names.entries())
     await Promise.all([390, 768, 1440].map(async (width) => {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce', locale: 'de-DE' });
-      await page.goto(`http://localhost:${4400 + i}/editor-demo/`);
+      await page.goto(`http://localhost:${4400 + i}/`);
       const found = await page.evaluate(async () => {
         document.querySelectorAll('main details').forEach((d) => { d.removeAttribute('name'); d.open = true; });
         const pictures = [...document.images];

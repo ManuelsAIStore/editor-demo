@@ -5,8 +5,8 @@ Musterpraxis is the demo of a website with an editor. The practice, its people, 
 ## Addresses
 | What | Where |
 |---|---|
-| Demo | https://manuelsaistore.github.io/editor-demo/ |
-| Editor | https://manuelsaistore.github.io/editor-demo/admin/ |
+| Demo | https://demo.manuellunz.com/ |
+| Editor | https://demo.manuellunz.com/admin/ |
 | Publishing runs | https://github.com/ManuelsAIStore/editor-demo/actions |
 
 ## How it works
@@ -15,6 +15,7 @@ Musterpraxis is the demo of a website with an editor. The practice, its people, 
 - The limits stand in `src/lib/limits.ts`, the build checks them (`src/lib/schema.ts`), the editor shows them (`public/admin/config.yml`). `npm test` fails if the two differ.
 - The first and last day of the notice bar are checked in the visitor's browser with the date in Germany (`public/notice.js`), so it comes and goes without a new publish.
 - The demo is hidden from search engines (noindex on every page and on the editor).
+- The address is a CNAME `demo` to `manuelsaistore.github.io` (DNS only) at Cloudflare and the custom domain in the Pages settings of this repository. If the demo is ever taken down, delete the DNS entry first, so nobody else can use the name.
 - For another server, build with its address: `SITE_URL=https://demo.example.de/ npm run build`.
 
 ## Reset
@@ -24,7 +25,7 @@ Musterpraxis is the demo of a website with an editor. The practice, its people, 
 
 ## Commands
 - `npm run build`, `npm test`, `npm run types`
-- `node scripts/serve.mjs dist 4330` shows the built site at http://localhost:4330/editor-demo/
+- `node scripts/serve.mjs dist 4330` shows the built site at http://localhost:4330/
 - `node scripts/variant.mjs longest` (also shortest, one, ten, none, notice), then `node scripts/check-layout.mjs longest ...`: extreme content at 390, 768 and 1440 px in Chromium and WebKit
 - `node scripts/check-editor.mjs`: wrong entries and a 5 MB photo in the real editor, on a copy in the test browser
 - `node scripts/check-page.mjs [address]`: accessibility, menu, mouse and finger, requests to other servers

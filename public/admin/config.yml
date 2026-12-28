@@ -18,8 +18,8 @@ backend:
 
 publish_mode: simple
 app_title: Musterpraxis
-site_url: https://manuelsaistore.github.io/editor-demo/
-logo_url: https://manuelsaistore.github.io/editor-demo/i/icon.svg
+site_url: https://demo.manuellunz.com/
+logo_url: https://demo.manuellunz.com/i/icon.svg
 editor:
   preview: false
 

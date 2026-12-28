@@ -10,7 +10,7 @@ for (const timezoneId of ['Europe/Berlin', 'America/New_York'])
   for (const [time, wanted] of [['2027-01-31T23:59:00+01:00', false], ['2027-02-01T00:01:00+01:00', true], ['2027-02-12T23:59:00+01:00', true], ['2027-02-13T00:01:00+01:00', false]]) {
     const page = await browser.newPage({ timezoneId });
     await page.clock.setFixedTime(new Date(time));
-    await page.goto('http://localhost:4390/editor-demo/');
+    await page.goto('http://localhost:4390/');
     const shown = await page.locator('#hinweis').isVisible();
     if (shown !== wanted) bad++;
     console.log(shown === wanted ? 'ok  ' : 'BAD ', timezoneId, time, shown ? 'shown' : 'hidden');

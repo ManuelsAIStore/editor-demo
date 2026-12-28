@@ -27,7 +27,7 @@ Musterpraxis is the demo of a website with an editor. The practice, its people, 
 - `npm run build`, `npm test`, `npm run types`
 - `node scripts/serve.mjs dist 4330` shows the built site at http://localhost:4330/
 - `node scripts/variant.mjs longest` (also shortest, one, ten, none, notice), then `node scripts/check-layout.mjs longest ...`: extreme content at 390, 768 and 1440 px in Chromium and WebKit
-- `node scripts/check-editor.mjs`: wrong entries and a 5 MB photo in the real editor, on a copy in the test browser
+- `node scripts/check-editor.mjs`: wrong entries and a 5 MB photo in the real editor, on a copy in the test browser. Also that the note after a save shows only when something was saved
 - `node scripts/check-page.mjs [address]`: accessibility, menu, mouse and finger, requests to other servers
 - `node scripts/check-notice.mjs`: the notice bar around midnight
 - `node scripts/lighthouse.mjs <address> <phone|computer>`: median of 3

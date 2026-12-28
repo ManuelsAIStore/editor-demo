@@ -28,6 +28,8 @@ const open = async (name) => {
   await page.waitForTimeout(600);
 };
 const save = async () => { await page.getByRole('button', { name: 'Speichern', exact: true }).click(); await page.waitForTimeout(1500); };
+// The note after a save: there when something was saved, and only then
+const note = () => page.locator('#bald-online').innerText({ timeout: 500 }).then((t) => t.replace(/\s+/g, ' '), () => 'none');
 /** What the editor says after a save that must not work, then leave without saving */
 async function refused(what, name, change) {
   await open(name);
@@ -37,6 +39,7 @@ async function refused(what, name, change) {
   const texts = await page.locator('[role=alert], .validation, [aria-live], dialog[open], [role=alertdialog]').evaluateAll((l) => [...new Set(l.map((e) => e.innerText?.trim().replace(/\s+/g, ' ')).filter(Boolean))]);
   await page.screenshot({ path: `${OUT}/${what.replace(/\W+/g, '-')}.png` });
   console.log(`\n${what}: ${(await read(`content/${name}.json`)) === before ? 'not saved' : 'SAVED'}\n  ${texts.join('\n  ').slice(0, 600)}`);
+  console.log('  note:', await note());
   await page.reload();
   await page.waitForTimeout(1200);
   const again = page.getByRole('button', { name: /lokal/i }).first();
@@ -60,7 +63,8 @@ await open('hinweis');
 await page.getByRole('switch').first().click();
 await dates().first().fill('2026-12-20');
 await save();
-console.log('\nnotice saved:', await read('content/hinweis.json'));
+console.log('\nnotice saved:', await read('content/hinweis.json'), '\nnote:', await note());
+await page.screenshot({ path: `${OUT}/note.png` });
 
 // A new photo in a fixed place
 await open('bilder');

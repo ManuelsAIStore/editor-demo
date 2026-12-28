@@ -5,6 +5,7 @@
 # so nothing about the account is printed.
 #   upload.sh send           the normal upload
 #   upload.sh break          stops in the middle on purpose, before the pages
+#   upload.sh folder         only signs in and looks: is the folder there, is it empty? Changes nothing
 #   upload.sh look           what this user can reach outside its folder, as yes or no
 set -euo pipefail
 : "${FTP_HOST:?secret missing}" "${FTP_USER:?secret missing}" "${LFTP_PASSWORD:?secret missing}"
@@ -33,6 +34,13 @@ complete() {
 }
 
 case "${1:-send}" in
+  folder)
+    # The server's own answers, without the name of the account
+    lftp -c "debug 4
+$SAFE
+set net:max-retries 1
+pwd; cls -1a" > /tmp/folder.txt 2>&1 && echo "Signing in and listing: works" || echo "Signing in and listing: FAILED"
+    sed -E "s/${FTP_HOST%%.*}/ACCOUNT/g" /tmp/folder.txt | head -60 ;;
   send)
     # Old files get deleted, so never work in a folder that holds something else. Our mark shows that it is the right one
     listing=$(run "cls -1a")

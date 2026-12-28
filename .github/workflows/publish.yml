@@ -12,7 +12,7 @@ on:
       pruefung:
         description: Prüfung des deutschen Servers (nur zum Testen)
         type: choice
-        options: [keine, abbruch, zugriff, formular]
+        options: [keine, ordner, abbruch, zugriff, formular]
         default: keine
 
 # A newer save waits for the one before it. Only the newest waiting one runs
@@ -100,7 +100,7 @@ jobs:
           TEST_MAILBOX: ${{ secrets.TEST_MAILBOX }}
           FTP_HOST: ${{ secrets.FTP_HOST }}
       - run: command -v lftp || (sudo apt-get install -y -q lftp || (sudo apt-get update -q && sudo apt-get install -y -q lftp)) > /dev/null
-      - run: bash scripts/upload.sh ${{ inputs.pruefung == 'abbruch' && 'break' || 'send' }}
+      - run: bash scripts/upload.sh ${{ inputs.pruefung == 'ordner' && 'folder' || inputs.pruefung == 'abbruch' && 'break' || 'send' }}
         env: *login
       - if: inputs.pruefung == 'zugriff'
         run: bash scripts/upload.sh look

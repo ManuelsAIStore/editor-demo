@@ -9,6 +9,11 @@ on:
         description: Demo auf den Anfangszustand zurücksetzen
         type: boolean
         default: false
+      pruefung:
+        description: Prüfung des deutschen Servers (nur zum Testen)
+        type: choice
+        options: [keine, abbruch, zugriff, formular]
+        default: keine
 
 # A newer save waits for the one before it. Only the newest waiting one runs
 concurrency:
@@ -57,3 +62,38 @@ jobs:
     steps:
       - id: pages
         uses: actions/deploy-pages@v5
+
+  # The same site on the German server. It checks and builds for itself, so neither place waits for the other
+  hosting:
+    if: vars.HOSTING_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - if: inputs.reset
+        run: node scripts/reset-demo.mjs --no-push
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: ${{ vars.HOSTING_URL }}
+      - run: npm test
+      - run: cp hosting/.htaccess dist/
+      - if: inputs.pruefung == 'formular'
+        run: sed "s/__MAILBOX__/$TEST_MAILBOX/" hosting/kontakt-test.php > dist/kontakt-test.php
+        env:
+          TEST_MAILBOX: ${{ secrets.TEST_MAILBOX }}
+      - run: command -v lftp || (sudo apt-get install -y -q lftp || (sudo apt-get update -q && sudo apt-get install -y -q lftp)) > /dev/null
+      - run: bash scripts/upload.sh ${{ inputs.pruefung == 'abbruch' && 'break' || 'send' }}
+        env: &login
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      - if: inputs.pruefung == 'zugriff'
+        run: bash scripts/upload.sh look
+        env: *login

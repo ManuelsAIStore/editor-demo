@@ -64,3 +64,4 @@ The seven besides the lake are at most 1024 px wide. That is enough for their pl
 ## Open
 - Part A (test of the German hosting) starts when the account is ready
 - Sign-in Worker: address and permission for the demo address
+- GitHub setting "Keep my email addresses private", so that no save shows a private address in this public repository

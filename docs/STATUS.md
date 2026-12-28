@@ -66,12 +66,29 @@ The seven besides the lake are at most 1024 px wide. That is enough for their pl
 - The editor signs in through a Worker (Sveltia CMS Additions 1.5.1). The demo is a site of its own there, with the ID `editor-demo`: own admin, own users, own GitHub App that may only reach this repository.
 - The admin secret and all passwords are in a password manager, never in this repository.
 
-## Upload to a German server
-- The job `hosting` in the workflow uploads the same site by FTPS. It runs while the variable `HOSTING` is `on`.
-- Secrets: `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`, `TEST_MAILBOX`. The site is at `https://<FTP_HOST>/editor-demo/`. The FTP user should only reach the folder of the site.
+## Upload to a German server (switched off)
+The code stays for a client site at ALL-INKL. The demo itself is only on GitHub Pages. The test account ended on 28 December 2026.
+
+- The job `hosting` in the workflow uploads the same site by FTPS. It only runs while the variable `HOSTING` is `on`; it is `off`.
+- It needs the secrets `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD` and, for the form test, `TEST_MAILBOX`.
+- For a real domain, change `SITE_URL` in the job `hosting` to that address. It is written for `https://<FTP_HOST>/editor-demo/`.
 - `scripts/upload.sh` sends new pictures first, then the pages, and deletes old files last. It compares every file size and never touches a folder that holds something else.
 - `node scripts/check-hosting.mjs <address>` checks certificate, HTTP/2, compression, cache rules and the 404 page.
 
+### Tested on 28 December 2026 with the plan PrivatPlus
+| Point | Result |
+|---|---|
+| An extra FTP user for one folder can upload | Passed, the whole site arrived, all sizes compared |
+| The connection is encrypted | Passed, TLS 1.3 with a valid certificate |
+| This user stays in its folder | Passed, it sees only the website, and none of the mail and system folders tried |
+| The technical address (`w0....kasserver.com/<folder>/`) shows the files | Failed, still 404 after 30 minutes. A real domain is needed |
+
+### Still untested: do this on the client's own account before launch
+1. **The host shows the pages** at the real domain: HTTPS with the certificate of the plan, HTTP/2, compression, cache rules, own 404 page. `node scripts/check-hosting.mjs <address>`
+2. **Save times:** three saves, from saving to visible, and one refused save. `node scripts/measure-save.mjs <address>` (written for this repository; change `REPO` and the texts it looks for)
+3. **Broken-off upload:** run the workflow with the check `abbruch`. The pages online must be the same before and after, and the next save must repair everything. It worked against a trial server.
+4. **Contact form:** run the workflow with the check `formular`, send one message, look in the mailbox and in spam. The sender must be an address of the domain. The next normal upload takes the form offline. So far tested on this computer only, without sending.
+5. **DNS:** the TXT records for mail (SPF, DKIM, DMARC) can be edited.
+
 ## Open
-- The test of the German hosting starts when the account is ready
-- First sign-in on the new site of the Worker
+- First sign-in on the new site of the Worker, and one real save there

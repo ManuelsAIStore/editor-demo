@@ -65,6 +65,9 @@ The seven besides the lake are at most 1024 px wide. That is enough for their pl
 ## Sign-in
 - The editor signs in through a Worker (Sveltia CMS Additions 1.5.1). The demo is a site of its own there, with the ID `editor-demo`: own admin, own users, own GitHub App that may only reach this repository.
 - The admin secret and all passwords are in a password manager, never in this repository.
+- Leave the email of every user empty: name and email of a save are public here.
+- First real save on 28 December 2026, 21:03 German time, signed in as `demo-admin`: visible after 59 seconds. A save as `demo-redaktion` is still to be tested.
+- The ruleset "main schützen" blocks force pushes and the deletion of `main`, for everyone and without exceptions. Normal saves and the reset still work, because they only add commits.
 
 ## Upload to a German server (switched off)
 The code stays for a client site at ALL-INKL. The demo itself is only on GitHub Pages. The test account ended on 28 December 2026.
@@ -91,4 +94,5 @@ The code stays for a client site at ALL-INKL. The demo itself is only on GitHub 
 5. **DNS:** the TXT records for mail (SPF, DKIM, DMARC) can be edited.
 
 ## Open
-- First sign-in on the new site of the Worker, and one real save there
+- One save signed in as `demo-redaktion`
+- The tests of the German hosting listed above, on the client's own account

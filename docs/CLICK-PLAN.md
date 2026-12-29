@@ -13,12 +13,12 @@ Button names are in German, as they stand in the editor.
 | Time | Click | Say |
 |---|---|---|
 | 0:00 | Show the demo tab, scroll once from top to bottom | "Das ist eine Demo, alle Angaben sind erfunden. Ihre Website bekommt ein eigenes Design. Heute geht es darum, wie Sie Inhalte selbst ändern." |
-| 0:30 | Editor tab, **Anmelden** | "Sie brauchen nur einen Browser und Ihre Anmeldung, kein Programm." |
+| 0:30 | Editor tab, **Anmelden** | "Sie brauchen kein eigenes Programm, nur Ihren Browser und Ihre Zugangsdaten." |
 | 0:50 | **Gesundheitspakete**, **Alle aufklappen**, at Vorsorge Plus change **Preis in Euro** from 89 to 95, **Speichern** | "Nur die Zahl, das Eurozeichen kommt von selbst." |
 | 1:30 | **Hinweisleiste**, switch on **Hinweis anzeigen**, **Erster Tag**: **Heute**, **Letzter Tag**: 12 February 2027, **Speichern** | "Der Hinweis verschwindet nach dem letzten Tag von selbst. Sie müssen nicht daran denken." |
-| 2:15 | **Bilder**, at **Räume, links**: **Ersetzen**, **Hochladen**, choose the photo, click on it, **Einfügen**. Change the sentence below it, **Speichern** | "Das Foto wird automatisch verkleinert. Der Satz wird Menschen vorgelesen, die das Bild nicht sehen." |
+| 2:15 | **Bilder**, at **Räume, links**: **Ersetzen**, **Hochladen**, choose the photo, click on it, **Einfügen**. Change the sentence below it, **Speichern** | "Das Foto wird automatisch verkleinert. Und dieser Satz wird Menschen vorgelesen, die das Bild nicht sehen können." |
 | 3:15 | **Neuigkeiten**, **Neuigkeit hinzufügen**, **Datum**: **Heute**, title "Neue Kollegin am Empfang", one sentence as the text, **Speichern** | "Auf der Website stehen immer die drei neuesten. Ältere bleiben hier gespeichert." |
-| 4:15 | Demo tab, reload with **F5** (Ctrl+F5 if something is missing) | Show the notice bar, the news item, the price and the photo. "Vom Speichern bis zur Website dauert es ungefähr eine Minute." |
+| 4:15 | Demo tab, reload with **F5** (Ctrl+F5 if something is missing) | Show the notice bar, the news item, the price and the photo. "Nach dem Speichern dauert es ungefähr zwei Minuten, bis die Änderung online ist." |
 
 ## If there is time
 - Type a long dash into a text and press **Speichern**: the editor explains what to do, nothing goes wrong.

@@ -48,7 +48,7 @@ collections:
         fields:
           - name: an
             label: Hinweis anzeigen
-            hint: 'Eine Leiste ganz oben auf der Website, zum Beispiel für Urlaub oder Vertretung. Wenn sie eingeschaltet ist, erscheint sie am ersten Tag und verschwindet nach dem letzten Tag von selbst.'
+            hint: 'Zeigt ganz oben auf der Website eine Leiste, zum Beispiel für Urlaub oder Vertretung. Von wann bis wann, tragen Sie unten ein.'
             widget: boolean
             required: false
           - name: text
@@ -56,7 +56,7 @@ collections:
             hint: Ein oder zwei kurze Sätze.
             widget: string
             maxlength: 120
-            pattern: &text ['^(?=[\s\S]*\S)[^\u2013\u2014]*$', 'Bitte Text eingeben, aber ohne Gedankenstrich. Nehmen Sie stattdessen ein Komma, einen Punkt oder „bis“. Der kurze Bindestrich ist erlaubt.']
+            pattern: &text ['^(?=[\s\S]*\S)[^\u2013\u2014]*$', 'Das Feld ist leer oder enthält einen langen Gedankenstrich. Bitte schreiben Sie stattdessen ein Komma, einen Punkt oder „bis“. Der kurze Bindestrich ist erlaubt.']
           - name: von
             label: Erster Tag
             hint: Ab diesem Tag ist der Hinweis zu sehen.
@@ -65,7 +65,7 @@ collections:
             format: YYYY-MM-DD
           - name: bis
             label: Letzter Tag
-            hint: Nach diesem Tag verschwindet der Hinweis. Der letzte Tag darf nicht vor dem ersten liegen.
+            hint: An diesem Tag ist der Hinweis noch zu sehen, danach verschwindet er von selbst.
             widget: datetime
             type: date
             format: YYYY-MM-DD
@@ -77,7 +77,7 @@ collections:
           - name: zeiten
             label: Sprechzeiten
             label_singular: Tag
-            hint: Für jeden Tag ein Eintrag. Die Reihenfolge ändern Sie durch Ziehen.
+            hint: Für jeden Tag ein Eintrag. Die Reihenfolge ändern Sie mit den Pfeilen in der grauen Zeile.
             widget: list
             min: 1
             summary: '{{tag}}: {{zeiten}}'
@@ -118,7 +118,7 @@ collections:
             fields:
               - name: datum
                 label: Datum
-                hint: Steht bei der Neuigkeit und bestimmt die Reihenfolge. Die Neuigkeit erscheint etwa ein bis zwei Minuten nach dem Speichern, auch wenn das Datum in der Zukunft liegt.
+                hint: Steht bei der Neuigkeit und bestimmt die Reihenfolge. Online ist sie immer etwa zwei Minuten nach dem Speichern, auch wenn Sie ein späteres Datum wählen.
                 widget: datetime
                 type: date
                 format: YYYY-MM-DD
@@ -136,7 +136,7 @@ collections:
                 pattern: *text
               - name: bild
                 label: Bild
-                hint: Freiwillig. Ein Bild im Querformat passt am besten.
+                hint: Das Feld kann leer bleiben. Am besten passt ein Bild im Querformat.
                 widget: object
                 required: false
                 fields: &bild
@@ -159,7 +159,7 @@ collections:
           - name: eintraege
             label: Leistungen
             label_singular: Leistung
-            hint: Die Reihenfolge hier ist auch die Reihenfolge auf der Website. Sie ändern sie durch Ziehen.
+            hint: Auf der Website stehen die Leistungen in derselben Reihenfolge wie hier. Mit den Pfeilen in der grauen Zeile schieben Sie eine Leistung nach oben oder unten.
             widget: list
             required: false
             collapsed: true
@@ -205,7 +205,7 @@ collections:
                     pattern: *text
                   - name: text
                     label: Text
-                    hint: Für einen neuen Gedanken legen Sie einen neuen Abschnitt an.
+                    hint: Bleiben Sie bei einem Thema. Für das nächste legen Sie einen neuen Abschnitt an.
                     widget: text
                     maxlength: 600
                     pattern: *text
@@ -217,7 +217,7 @@ collections:
           - name: eintraege
             label: Gesundheitspakete
             label_singular: Paket
-            hint: Die Reihenfolge ändern Sie durch Ziehen.
+            hint: Mit den Pfeilen in der grauen Zeile schieben Sie einen Eintrag nach oben oder unten.
             widget: list
             required: false
             collapsed: true
@@ -231,7 +231,7 @@ collections:
                 pattern: *text
               - name: preis
                 label: Preis in Euro
-                hint: Nur die Zahl. Das Eurozeichen steht auf der Website von selbst dahinter.
+                hint: Tragen Sie nur die Zahl ein. Das Eurozeichen kommt auf der Website von selbst dazu.
                 widget: number
                 value_type: float
                 min: 0
@@ -247,7 +247,7 @@ collections:
                 field:
                   name: punkt
                   label: Punkt
-                  hint: 'Zum Beispiel: Gespräch von 30 Minuten'
+                  hint: 'Zum Beispiel: 30 Minuten Gespräch'
                   widget: string
                   maxlength: 60
                   pattern: *text
@@ -259,7 +259,7 @@ collections:
           - name: eintraege
             label: Häufige Fragen
             label_singular: Frage
-            hint: Die Reihenfolge ändern Sie durch Ziehen.
+            hint: Mit den Pfeilen in der grauen Zeile schieben Sie einen Eintrag nach oben oder unten.
             widget: list
             required: false
             collapsed: true
@@ -289,7 +289,7 @@ collections:
             fields: *bild
           - name: einleitung
             label: Einleitung
-            hint: Ein oder zwei Sätze, wer Sie sind.
+            hint: Stellen Sie sich in ein oder zwei Sätzen vor.
             widget: text
             maxlength: 200
             pattern: *text
@@ -309,7 +309,7 @@ collections:
         fields:
           - name: titelbild
             label: Titelbild
-            hint: Das große Bild ganz oben. Querformat, am besten 2000 Pixel breit oder mehr. Oben und unten wird etwas abgeschnitten.
+            hint: Das große Bild ganz oben. Querformat, am besten mindestens 2000 Pixel breit. Das Wichtigste gehört in die Mitte, denn oben und unten wird etwas abgeschnitten.
             widget: object
             fields: *bild
           - name: raum1

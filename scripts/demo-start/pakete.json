@@ -4,8 +4,8 @@
       "name": "Vorsorge Plus",
       "preis": 89,
       "punkte": [
-        "Gespräch von 30 Minuten",
-        "Beratung zu Impfungen und Krebs in der Familie",
+        "30 Minuten Gespräch",
+        "Beratung zu Impfungen und familiärem Krebsrisiko",
         "Ultraschall der Brust",
         "Schriftliche Zusammenfassung für Sie"
       ]
@@ -23,10 +23,10 @@
       "name": "Wechseljahre Plus",
       "preis": 75,
       "punkte": [
-        "Gespräch von 45 Minuten",
-        "Auswertung Ihrer Notizen",
+        "45 Minuten Gespräch",
+        "Auswertung Ihrer Notizen zu den Beschwerden",
         "Plan für die nächsten drei Monate",
-        "Kurzes Telefonat nach sechs Wochen"
+        "Nachgespräch am Telefon nach sechs Wochen"
       ]
     }
   ]

@@ -3,12 +3,12 @@
     {
       "datum": "2026-12-14",
       "titel": "Dienstags bis 19 Uhr geöffnet",
-      "text": "Seit Dezember haben wir dienstags eine Abendsprechstunde. So passt Ihr Vorsorgetermin auch nach der Arbeit in Ihren Tag."
+      "text": "Seit Dezember gibt es bei uns eine Abendsprechstunde. So können Sie auch nach der Arbeit zur Vorsorge kommen."
     },
     {
       "datum": "2026-11-23",
       "titel": "Ein eigener Raum für Gespräche",
-      "text": "Für ausführliche Beratungen haben wir jetzt einen eigenen, hellen Raum. Bringen Sie gern eine Begleitung mit.",
+      "text": "Ausführliche Beratungen finden jetzt in einem hellen Besprechungszimmer statt. Bringen Sie gern jemanden mit.",
       "bild": {
         "datei": "/src/assets/photos/besprechungsraum.webp",
         "beschreibung": "Heller Raum mit einem weißen Tisch und sechs Stühlen"
@@ -17,12 +17,12 @@
     {
       "datum": "2026-10-05",
       "titel": "Grippeimpfung in der Schwangerschaft",
-      "text": "Die Grippeimpfung bekommen Sie bei uns auch in der Schwangerschaft, in der Regel ab dem vierten Monat. Sprechen Sie uns bei Ihrem nächsten Besuch an."
+      "text": "Wir impfen Sie auch, wenn Sie ein Kind erwarten, in der Regel ab dem vierten Monat. Sprechen Sie uns beim nächsten Termin darauf an."
     },
     {
       "datum": "2026-09-01",
       "titel": "Rezepte telefonisch bestellen",
-      "text": "Folgerezepte können Sie telefonisch bestellen, wenn Sie in diesem Quartal schon bei uns waren. Ab dem nächsten Werktag lösen Sie das E-Rezept mit Ihrer Versichertenkarte in der Apotheke ein."
+      "text": "Für ein Folgerezept genügt ein Anruf, wenn Sie in diesem Quartal schon bei uns waren. Ab dem nächsten Werktag können Sie das E-Rezept mit Ihrer Versichertenkarte in der Apotheke einlösen."
     }
   ]
 }

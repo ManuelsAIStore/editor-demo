@@ -3,7 +3,7 @@ CMS.registerEventListener({
   name: 'preSave',
   handler: ({ entry }) => {
     const data = entry.get('data');
-    if (data.has('von') && data.get('von') > data.get('bis')) throw new Error('Der letzte Tag liegt vor dem ersten Tag. Bitte ändern Sie eines der beiden Daten.');
+    if (data.has('von') && data.get('von') > data.get('bis')) throw new Error('Der letzte Tag liegt vor dem ersten. Bitte ändern Sie einen der beiden Tage.');
   },
 });
 
@@ -24,7 +24,7 @@ CMS.registerEventListener({
     close.onclick = () => note.remove();
     document.body.append(note);
     // The text comes a moment later than the box, so that screen readers read it out
-    setTimeout(() => note.replaceChildren('Die Änderung ist in etwa 2 Minuten online.', close), 100);
+    setTimeout(() => note.replaceChildren('Gespeichert. Ihre Änderung ist in etwa zwei Minuten online.', close), 100);
     setTimeout(() => note.remove(), 15000);
   },
 });

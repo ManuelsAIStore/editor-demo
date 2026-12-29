@@ -22,7 +22,7 @@
     {
       "sichtbar": true,
       "name": "Schwangerschaft",
-      "kurztext": "Wir begleiten Sie vom ersten Ultraschall bis zur Nachsorge nach der Geburt.",
+      "kurztext": "Wir begleiten Sie vom ersten Ultraschall bis in die Wochen nach der Geburt.",
       "bild": {
         "datei": "/src/assets/photos/graeser-am-ufer.webp",
         "beschreibung": "Grüne Gräser am Ufer, dahinter ruhiges blaues Wasser"
@@ -34,7 +34,7 @@
         },
         {
           "ueberschrift": "Zusammen mit Ihrer Hebamme",
-          "text": "Die Vorsorge können Sie zwischen Ihrer Hebamme und uns aufteilen. Den Ultraschall machen wir. Suchen Sie sich möglichst früh eine Hebamme."
+          "text": "Zur Vorsorge können Sie abwechselnd zu Ihrer Hebamme und zu uns gehen. Den Ultraschall machen wir. Am besten suchen Sie sich schon früh eine Hebamme."
         }
       ]
     },
@@ -56,7 +56,7 @@
     {
       "sichtbar": true,
       "name": "Wechseljahre",
-      "kurztext": "Hitzewallungen, schlechter Schlaf, Stimmungswechsel: Wir nehmen Ihre Beschwerden ernst.",
+      "kurztext": "Hitzewallungen, schlechter Schlaf, Stimmungsschwankungen: Wir nehmen Ihre Beschwerden ernst.",
       "bild": {
         "datei": "/src/assets/photos/pflanze-auf-dem-tisch.webp",
         "beschreibung": "Kleine grüne Pflanze in einem weißen Topf auf einem weißen Tisch"
@@ -64,7 +64,7 @@
       "abschnitte": [
         {
           "ueberschrift": "Erst verstehen, dann behandeln",
-          "text": "Schreiben Sie zwei Wochen lang auf, welche Beschwerden Sie wann haben. Mit diesen Notizen besprechen wir, welche Behandlung für Sie infrage kommt."
+          "text": "Schreiben Sie vor dem Termin zwei Wochen lang auf, welche Beschwerden Sie wann haben. Anhand Ihrer Notizen besprechen wir, welche Behandlung für Sie infrage kommt."
         }
       ]
     },

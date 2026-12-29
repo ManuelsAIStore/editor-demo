@@ -2,11 +2,11 @@
   "eintraege": [
     {
       "frage": "Nehmen Sie neue Patientinnen auf?",
-      "antwort": "Ja. Rufen Sie uns an, wir suchen gemeinsam einen Termin. Für die erste Vorsorge warten Sie zurzeit etwa vier Wochen."
+      "antwort": "Ja, gern. Rufen Sie uns an, dann finden wir gemeinsam einen Termin. Auf die erste Vorsorge warten Sie zurzeit etwa vier Wochen."
     },
     {
       "frage": "Was mache ich bei akuten Beschwerden?",
-      "antwort": "Rufen Sie morgens ab 8 Uhr an, wir geben Ihnen möglichst noch am selben Tag einen Termin. Außerhalb der Sprechzeiten hilft der ärztliche Bereitschaftsdienst unter 116 117. In Lebensgefahr wählen Sie immer sofort die 112."
+      "antwort": "Rufen Sie morgens ab 8 Uhr an. Wenn möglich, bekommen Sie noch am selben Tag einen Termin. Außerhalb der Sprechzeiten erreichen Sie den ärztlichen Bereitschaftsdienst unter 116 117. Bei Lebensgefahr wählen Sie sofort die 112."
     },
     {
       "frage": "Kann ich jemanden mitbringen?",

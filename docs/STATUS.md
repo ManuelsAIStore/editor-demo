@@ -14,6 +14,7 @@ Musterpraxis is the demo of a website with an editor. The practice, its people, 
 - `.github/workflows/publish.yml` checks, builds and publishes after every push. If a check fails, the site that is online stays.
 - The limits stand in `src/lib/limits.ts`, the build checks them (`src/lib/schema.ts`), the editor shows them (`public/admin/config.yml`). `npm test` fails if the two differ.
 - The first and last day of the notice bar are checked in the visitor's browser with the date in Germany (`public/notice.js`), so it comes and goes without a new publish.
+- 35 German lines (demo practice, editor hints and messages, footer, 404 page, click plan) were reworded on 30 December 2026. The start state in `scripts/demo-start/` has the same texts, so a reset keeps them.
 - The demo is hidden from search engines (noindex on every page and on the editor).
 - The address is a CNAME `demo` to `manuelsaistore.github.io` (DNS only) at Cloudflare and the custom domain in the Pages settings of this repository. If the demo is ever taken down, delete the DNS entry first, so nobody else can use the name.
 - For another server, build with its address: `SITE_URL=https://demo.example.de/ npm run build`.
